@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Be Genius — Your Complete Study Platform</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='home/style.css') }}"
+    >
+</head>
+
+<body>
+
+    <nav class="bg-navbar">
+        <div class="bg-logo">
+            <img src="{{ url_for('static', filename='shared/logo.svg') }}" alt="Be Genius" class="bg-logo-icon">
+            <span>Be Genius</span>
+        </div>
+    </nav>
+
+    <header class="bg-hero">
+        <span class="bg-hero-badge">A complete study platform</span>
+        <h1>Pick a mode, and start learning</h1>
+        <p>
+            Every mode in Be Genius has its own way of helping you understand
+            and review — and its own character to guide you along the way.
+        </p>
+    </header>
+
+    <main class="bg-modes-grid">
+
+        {% for mode in modes %}
+        <a href="{{ url_for(mode.url_endpoint) }}" class="bg-mode-card"
+           style="--accent: {{ mode.accent_color or '#756aff' }};">
+
+            <div class="bg-mode-icon">{{ mode.icon }}</div>
+
+            <h2>{{ mode.name }}</h2>
+            <span class="bg-mode-tagline">{{ mode.tagline }}</span>
+
+            <p>{{ mode.description }}</p>
+
+            <span class="bg-mode-cta">Open mode →</span>
+
+        </a>
+        {% endfor %}
+
+    </main>
+
+    <footer class="bg-footer">
+        <p>© 2026 Be Genius. Made with intelligence and creativity.</p>
+    </footer>
+
+</body>
+</html>

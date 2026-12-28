@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Genny — Smart Quizzes | Be Genius</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('genny_quiz.static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='shared/logo.svg') }}" alt="Be Genius" class="logo-icon-img">
+            <span>Be Genius</span>
+            <span class="logo-mode-name">/ Genny</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">All modes</a>
+            <a href="#generator">Generator</a>
+            <a href="#premium">Premium</a>
+        </div>
+
+    </nav>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <span class="hero-badge">
+                AI Learning Platform
+            </span>
+
+            <h1>
+                Learn smarter with
+                <span>Genny AI</span>
+            </h1>
+
+            <p>
+                Enter a lesson, and let Genny turn it into an interactive
+                quiz that helps you understand and review.
+            </p>
+
+            <a href="#generator" class="hero-button">
+                Get started
+            </a>
+
+        </div>
+
+        <!-- Little Genny on the home page -->
+
+        <div class="hero-genny-area">
+
+            <div class="genny-glow"></div>
+
+            <div class="little-genny home-genny">
+
+                <div class="genny-hair">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <div class="genny-head">
+                    <div class="genny-ear left-ear"></div>
+                    <div class="genny-ear right-ear"></div>
+
+                    <div class="genny-eye left-eye"></div>
+                    <div class="genny-eye right-eye"></div>
+
+                    <div class="genny-mouth"></div>
+                </div>
+
+                <div class="genny-neck"></div>
+
+                <div class="genny-body">
+                    <div class="genny-logo">G</div>
+                </div>
+
+                <div class="genny-arm left-arm"></div>
+                <div class="genny-arm right-arm"></div>
+
+                <div class="genny-leg left-leg"></div>
+                <div class="genny-leg right-leg"></div>
+
+                <div class="genny-shoe left-shoe"></div>
+                <div class="genny-shoe right-shoe"></div>
+
+            </div>
+
+            <div class="genny-home-message">
+                Hi! I'm Little Genny 👋
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= GENERATOR ================= -->
+
+    <section id="generator" class="generator-section">
+
+        <div class="section-title">
+            <span class="small-label">CREATE YOUR QUIZ</span>
+            <h2>Turn your lesson into a quiz</h2>
+            <p>
+                Paste your lesson text here, and Genny will generate
+                questions that fit it.
+            </p>
+        </div>
+
+
+        <div class="generator-card">
+
+            {% if focus_types %}
+            <p style="background:#1b2334; color:#c7c2ff; padding:10px 14px; border-radius:10px; font-size:14px;">
+                🧭 Compass suggested focusing on:
+                <strong>{{ focus_types | join(', ') }}</strong>
+                — Genny will include more questions like these.
+            </p>
+            {% endif %}
+
+            <label for="lesson">
+                Lesson text
+            </label>
+
+            <textarea
+                id="lesson"
+                placeholder="Type or paste your lesson text here..."
+            >{{ prefill }}</textarea>
+
+
+            <div class="generator-options">
+
+                <div class="option-info">
+                    <span>Current plan:</span>
+                    <strong id="currentPlan">Free</strong>
+                </div>
+
+                <div class="premium-code-area">
+
+                    <label for="premiumCode">
+                        Premium Code
+                    </label>
+
+                    <input
+                        type="text"
+                        id="premiumCode"
+                        placeholder="Enter your Premium code"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <button
+                id="generateBtn"
+                class="generate-button"
+                onclick="generateQuiz()"
+            >
+                <span>Generate quiz</span>
+                <span>✨</span>
+            </button>
+
+            <p class="generator-note">
+                You'll be taken to a separate quiz page once the questions are ready.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= PREMIUM ================= -->
+
+    <section id="premium" class="premium-section">
+
+        <div class="section-title">
+
+            <span class="small-label">UPGRADE YOUR LEARNING</span>
+
+            <h2>Choose a Genny Premium plan</h2>
+
+            <p>
+                Get more questions per lesson and a better learning experience.
+            </p>
+
+        </div>
+
+
+        <div class="plans-grid">
+
+            <!-- FREE -->
+
+            <div class="plan-card">
+
+                <span class="plan-label">FREE</span>
+
+                <h3>Free</h3>
+
+                <div class="plan-price">
+                    $0
+                </div>
+
+                <p>For trying it out and basic learning</p>
+
+                <ul>
+                    <li>10 questions per lesson</li>
+                    <li>Question difficulty analysis</li>
+                    <li>Quiz score</li>
+                </ul>
+
+                <button
+                    class="plan-button"
+                    onclick="selectPlan('free')"
+                >
+                    Current plan
+                </button>
+
+            </div>
+
+
+            <!-- PREMIUM -->
+
+            <div class="plan-card featured-plan">
+
+                <div class="popular-badge">
+                    Most popular
+                </div>
+
+                <span class="plan-label">PREMIUM</span>
+
+                <h3>Premium</h3>
+
+                <div class="plan-price">
+                    $8 <small>/ month</small>
+                </div>
+
+                <p>For daily studying and review</p>
+
+                <ul>
+                    <li>20 questions per lesson</li>
+                    <li>Varied question types</li>
+                    <li>Question difficulty analysis</li>
+                    <li>Answer explanations</li>
+                </ul>
+
+                <button
+                    class="plan-button primary-plan-button"
+                    onclick="selectPlan('premium')"
+                >
+                    Activate Premium
+                </button>
+
+            </div>
+
+
+            <!-- PRO -->
+
+            <div class="plan-card">
+
+                <span class="plan-label">PRO</span>
+
+                <h3>Pro</h3>
+
+                <div class="plan-price">
+                    $18 <small>/ 3 months</small>
+                </div>
+
+                <p>For intensive review</p>
+
+                <ul>
+                    <li>20 questions per lesson</li>
+                    <li>Harder questions</li>
+                    <li>Answer explanations</li>
+                    <li>Ad-free experience (coming soon)</li>
+                </ul>
+
+                <button
+                    class="plan-button"
+                    onclick="selectPlan('pro')"
+                >
+                    Choose Pro
+                </button>
+
+            </div>
+
+
+            <!-- LIFETIME -->
+
+            <div class="plan-card">
+
+                <span class="plan-label">LIFETIME</span>
+
+                <h3>Lifetime</h3>
+
+                <div class="plan-price">
+                    $65
+                </div>
+
+                <p>One-time payment</p>
+
+                <ul>
+                    <li>20 questions per lesson</li>
+                    <li>Lifetime access</li>
+                    <li>All Premium features</li>
+                    <li>Future updates</li>
+                </ul>
+
+                <button
+                    class="plan-button"
+                    onclick="selectPlan('lifetime')"
+                >
+                    Choose Lifetime
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="premium-activation-box">
+
+            <h3>Have a Premium code?</h3>
+
+            <p>
+                Enter your code to activate trial features.
+            </p>
+
+            <div class="activation-row">
+
+                <input
+                    type="text"
+                    id="activationCode"
+                >
+
+                <button onclick="activatePremium()">
+                    Activate code
+                </button>
+
+            </div>
+
+            <p id="activationMessage"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+        <p>© 2026 Genny — part of the Be Genius platform.</p>
+    </footer>
+
+
+    <script>
+        // API routes for this mode, computed by Flask
+        // so they don't need to be hardcoded inside JS files
+        // (keeps things working even if the mode's url_prefix changes)
+        window.GENNY_ROUTES = {
+            generate: "{{ url_for('genny_quiz.generate') }}"
+        };
+        window.GENNY_FOCUS_TYPES = {{ focus_types | tojson }};
+    </script>
+
+    <script src="{{ url_for('genny_quiz.static', filename='script.js') }}"></script>
+
+</body>
+</html>

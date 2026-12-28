@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Compass — Progress & Weak Spots | Be Genius</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='shared/mode-base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='shared/mascot.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='shared/character.css') }}">
+    {% from "_character.html" import character %}
+
+    <style>
+        body { --mood-accent: #fb7185; }
+
+        .stat-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .stat-label {
+            width: 140px;
+            font-size: 14px;
+            color: #e7eaff;
+            flex-shrink: 0;
+        }
+
+        .stat-bar-track {
+            flex-grow: 1;
+            height: 10px;
+            background: #1d2637;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .stat-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: var(--mood-accent);
+        }
+
+        .stat-value {
+            width: 60px;
+            text-align: right;
+            font-size: 13px;
+            color: #aeb8cf;
+            flex-shrink: 0;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .summary-card {
+            background: #0f1420;
+            border: 1px solid #29344a;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .summary-card .big-number {
+            font-size: 26px;
+            font-weight: bold;
+            color: var(--mood-accent);
+        }
+
+        .summary-card .label {
+            font-size: 12px;
+            color: #aeb8cf;
+            margin-top: 4px;
+        }
+
+        .section-heading {
+            font-size: 16px;
+            margin: 24px 0 10px;
+            color: #e7eaff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="mode-navbar">
+        <div class="brand">
+            <img src="{{ url_for('static', filename='shared/logo.svg') }}" alt="Be Genius">
+            <span>Be Genius</span>
+            <span class="mode-name">/ Compass</span>
+        </div>
+        <a href="{{ url_for('home') }}" class="back-home">← All modes</a>
+    </nav>
+
+    <header class="mode-hero">
+        <span class="small-label">Your progress, at a glance</span>
+        <h1>Where should you focus next? 🧭</h1>
+        <p>Compass tracks your quiz answers by question type and difficulty, so you know exactly what to practice.</p>
+    </header>
+
+    <div class="mascot-widget">
+        {{ character(body_color="#fb7185", body_bright="#fda4af", badge_bg="#be123c", letter="C", variant="compass") }}
+        <span class="mascot-name-badge">🧭 Compass</span>
+        <div id="mascotMessage" class="mascot-message">
+            {% if has_data %}Let's see how you're doing!{% else %}Answer some Genny quizzes first, then come back here!{% endif %}
+        </div>
+    </div>
+
+    <div class="mode-container">
+
+        {% if not has_data %}
+            <div class="mode-result" style="text-align: center;">
+                No quiz data yet.
+                <a href="{{ url_for('genny_quiz.index_page') }}" style="color: var(--mood-accent); font-weight: bold;">
+                    Take a Genny quiz
+                </a>
+                first, and Compass will start tracking your progress automatically.
+            </div>
+        {% else %}
+
+            <div class="summary-cards">
+                <div class="summary-card">
+                    <div class="big-number">{{ overall_accuracy }}%</div>
+                    <div class="label">Overall accuracy</div>
+                </div>
+                <div class="summary-card">
+                    <div class="big-number">{{ total_correct }}/{{ total_answered }}</div>
+                    <div class="label">Correct answers</div>
+                </div>
+            </div>
+
+            {% if weak_types %}
+            <div class="mode-card" style="margin-bottom: 22px;">
+                <h3 style="color: var(--mood-accent);">Your weakest question types</h3>
+                <p style="color:#aeb8cf; font-size:14px;">
+                    {% for item in weak_types %}{{ item.type }}{% if not loop.last %}, {% endif %}{% endfor %}
+                </p>
+                <a class="mode-button" href="{{ url_for('genny_quiz.index_page', focus=focus_query) }}">
+                    Practice these with Genny →
+                </a>
+            </div>
+            {% endif %}
+
+            <h3 class="section-heading">By question type</h3>
+            {% for row in type_rows %}
+            <div class="stat-row">
+                <span class="stat-label">{{ row.name }}</span>
+                <div class="stat-bar-track">
+                    <div class="stat-bar-fill" style="width: {{ row.accuracy }}%;"></div>
+                </div>
+                <span class="stat-value">{{ row.correct }}/{{ row.total }}</span>
+            </div>
+            {% endfor %}
+
+            <h3 class="section-heading">By difficulty</h3>
+            {% for row in difficulty_rows %}
+            <div class="stat-row">
+                <span class="stat-label">{{ row.name }}</span>
+                <div class="stat-bar-track">
+                    <div class="stat-bar-fill" style="width: {{ row.accuracy }}%;"></div>
+                </div>
+                <span class="stat-value">{{ row.correct }}/{{ row.total }}</span>
+            </div>
+            {% endfor %}
+
+            <button class="mode-button secondary" style="margin-top: 24px;" onclick="resetStats()">
+                Reset my progress
+            </button>
+
+        {% endif %}
+
+    </div>
+
+    <footer class="mode-footer">
+        <p>© 2026 Be Genius — Compass keeps you pointed at what matters.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='shared/mascot.js') }}"></script>
+    <script>
+        window.MASCOT_MESSAGES = {
+            idle: "Let's see how you're doing!",
+            thinking: "Crunching the numbers...",
+            happy: "You're improving, nice!",
+            sad: "This spot needs a bit more practice."
+        };
+
+        async function resetStats() {
+            if (!confirm("This will clear all your tracked progress. Continue?")) {
+                return;
+            }
+
+            try {
+                await fetch("{{ url_for('compass.reset_stats') }}", { method: "POST" });
+                window.location.reload();
+            } catch (error) {
+                console.error(error);
+                alert("Couldn't reset your progress. Please try again.");
+            }
+        }
+    </script>
+
+</body>
+</html>

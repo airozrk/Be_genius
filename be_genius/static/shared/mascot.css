@@ -1,0 +1,34 @@
+/* =========================================
+   MASCOT WIDGET LAYOUT
+   Wraps a .little-character (see character.css) plus its
+   name badge and message bubble. Shared across every mode.
+========================================= */
+
+.mascot-widget {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 24px 0;
+}
+
+.mascot-message {
+    background: #141a28;
+    border: 1px solid var(--mood-accent, #756aff);
+    color: #e7eaff;
+    padding: 10px 20px;
+    border-radius: 14px;
+    font-size: 14px;
+    max-width: 320px;
+    text-align: center;
+}
+
+.mascot-name-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--mood-accent, #756aff);
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+}

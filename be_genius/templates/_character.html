@@ -1,0 +1,79 @@
+{% macro character(mood="idle", body_color="#7165ff", body_bright="#7e73ff", badge_bg="#554bd2", letter="G", variant="") %}
+<div
+    id="mascotAvatar"
+    class="little-character style-{{ variant }} {{ mood }}"
+    style="--char-body: {{ body_color }}; --char-body-bright: {{ body_bright }}; --char-badge-bg: {{ badge_bg }};"
+>
+    <div class="character-hair">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    {% if variant == "sage" %}
+    <div class="character-cap-top"></div>
+    <div class="character-cap-base"></div>
+    <div class="character-cap-button"></div>
+    <div class="character-cap-tassel"></div>
+    {% elif variant == "memo" %}
+    <div class="character-round-ear left"></div>
+    <div class="character-round-ear right"></div>
+    {% elif variant == "scout" %}
+    <div class="character-fox-ear left"></div>
+    <div class="character-fox-ear right"></div>
+    {% elif variant == "compass" %}
+    <div class="character-headband"></div>
+    <div class="character-headband-knot"></div>
+    {% endif %}
+
+    <div class="character-head">
+        <div class="character-ear left-ear"></div>
+        <div class="character-ear right-ear"></div>
+
+        <div class="character-eye left-eye"></div>
+        <div class="character-eye right-eye"></div>
+
+        {% if variant == "sage" %}
+        <div class="character-glasses">
+            <div class="lens left"></div>
+            <div class="lens right"></div>
+            <div class="bridge"></div>
+        </div>
+        {% endif %}
+
+        {% if variant == "scout" %}
+        <div class="character-snout"></div>
+        {% else %}
+        <div class="character-mouth"></div>
+        {% endif %}
+
+        {% if variant == "memo" %}
+        <div class="character-buck-tooth"></div>
+        {% endif %}
+    </div>
+
+    <div class="character-neck"></div>
+
+    {% if variant == "memo" %}
+    <div class="character-tail memo-tail"></div>
+    {% elif variant == "scout" %}
+    <div class="character-tail scout-tail"></div>
+    {% endif %}
+
+    <div class="character-body">
+        <div class="character-badge">{{ letter }}</div>
+        {% if variant == "compass" %}
+        <div class="character-compass-prop"></div>
+        {% endif %}
+    </div>
+
+    <div class="character-arm left-arm"></div>
+    <div class="character-arm right-arm"></div>
+
+    <div class="character-leg left-leg"></div>
+    <div class="character-leg right-leg"></div>
+
+    <div class="character-shoe left-shoe"></div>
+    <div class="character-shoe right-shoe"></div>
+</div>
+{% endmacro %}

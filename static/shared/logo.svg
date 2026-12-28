@@ -1,0 +1,31 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8c83ff"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="#141a28" stroke="url(#bgLogoGrad)" stroke-width="2.5"/>
+
+  <!-- شكل شرارة/عقل مبسّط -->
+  <path
+    d="M33 10
+       C 24 10 18 17 18 26
+       C 18 31 20 34 23 37
+       L 23 44
+       C 23 46 24.5 47.5 26.5 47.5
+       L 37.5 47.5
+       C 39.5 47.5 41 46 41 44
+       L 41 37
+       C 44 34 46 31 46 26
+       C 46 17 42 10 33 10 Z"
+    fill="url(#bgLogoGrad)"
+  />
+
+  <!-- نقطة الفكرة/الشرارة -->
+  <circle cx="33" cy="26" r="4.5" fill="#0b0f18"/>
+
+  <!-- خط ابتسامة الشرارة -->
+  <path d="M27 52 L38 52" stroke="url(#bgLogoGrad)" stroke-width="3" stroke-linecap="round"/>
+</svg>

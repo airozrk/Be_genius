@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Genny — Quiz | Be Genius</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('genny_quiz.static', filename='style.css') }}"
+    >
+</head>
+
+<body class="quiz-body">
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar quiz-navbar">
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='shared/logo.svg') }}" alt="Be Genius" class="logo-icon-img">
+            <span>Be Genius</span>
+            <span class="logo-mode-name">/ Genny</span>
+        </div>
+
+        <a href="{{ url_for('genny_quiz.index_page') }}" class="back-home">
+            ← Back
+        </a>
+
+    </nav>
+
+
+    <!-- ================= QUIZ PAGE ================= -->
+
+    <main class="quiz-page">
+
+        <div class="quiz-top">
+
+            <div>
+                <span class="small-label">YOUR PERSONAL QUIZ</span>
+
+                <h1>Test your knowledge 🎯</h1>
+
+                <p>
+                    Answer the questions, and Little Genny will help you track your progress.
+                </p>
+            </div>
+
+            <div class="progress-box">
+                <span id="progressText">Question 1</span>
+            </div>
+
+        </div>
+
+
+        <!-- ================= LITTLE GENNY ================= -->
+
+        <section class="genny-quiz-section">
+
+            <div
+                id="gennyCharacter"
+                class="little-genny quiz-genny idle"
+            >
+
+                <!-- Hair -->
+                <div class="genny-hair">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <!-- Head -->
+                <div class="genny-head">
+
+                    <div class="genny-ear left-ear"></div>
+                    <div class="genny-ear right-ear"></div>
+
+                    <div class="genny-eye left-eye"></div>
+                    <div class="genny-eye right-eye"></div>
+
+                    <div class="genny-mouth"></div>
+
+                </div>
+
+                <!-- Neck -->
+                <div class="genny-neck"></div>
+
+                <!-- Body -->
+                <div class="genny-body">
+                    <div class="genny-logo">G</div>
+                </div>
+
+                <!-- Arms -->
+                <div class="genny-arm left-arm"></div>
+                <div class="genny-arm right-arm"></div>
+
+                <!-- Legs -->
+                <div class="genny-leg left-leg"></div>
+                <div class="genny-leg right-leg"></div>
+
+                <!-- Shoes -->
+                <div class="genny-shoe left-shoe"></div>
+                <div class="genny-shoe right-shoe"></div>
+
+            </div>
+
+            <div
+                id="gennyMessage"
+                class="genny-message"
+            >
+                I'm ready! Let's start 🤓
+            </div>
+
+        </section>
+
+
+        <!-- ================= QUESTION ================= -->
+
+        <div
+            id="quizContainer"
+            class="quiz-container"
+        >
+            <p class="loading-text">
+                Loading questions...
+            </p>
+        </div>
+
+
+        <!-- ================= RESULT ================= -->
+
+        <div
+            id="resultBox"
+            class="result-box hidden"
+        >
+
+            <div class="result-genny">🎉</div>
+
+            <h2>Nice work! Quiz complete</h2>
+
+            <p id="scoreText"></p>
+
+            <div class="result-actions">
+
+                <button
+                    class="result-button"
+                    onclick="restartQuiz()"
+                >
+                    New quiz
+                </button>
+
+                <a
+                    href="{{ url_for('genny_quiz.index_page') }}"
+                    class="result-secondary-button"
+                >
+                    Back to home
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <script>
+        window.GENNY_ROUTES = {
+            getQuiz: "{{ url_for('genny_quiz.get_quiz') }}",
+            checkAnswer: "{{ url_for('genny_quiz.check_answer') }}",
+            clearQuiz: "{{ url_for('genny_quiz.clear_quiz') }}",
+            home: "{{ url_for('home') }}",
+            sageExplain: "{{ url_for('sage.index_page') }}"
+        };
+    </script>
+
+    <script src="{{ url_for('genny_quiz.static', filename='quiz.js') }}"></script>
+
+</body>
+</html>

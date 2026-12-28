@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sage — Explain & Simplify | Be Genius</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='shared/mode-base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='shared/mascot.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='shared/character.css') }}">
+    {% from "_character.html" import character %}
+
+    <style>
+        body { --mood-accent: #22d3ee; }
+    </style>
+</head>
+
+<body>
+
+    <nav class="mode-navbar">
+        <div class="brand">
+            <img src="{{ url_for('static', filename='shared/logo.svg') }}" alt="Be Genius">
+            <span>Be Genius</span>
+            <span class="mode-name">/ Sage</span>
+        </div>
+        <a href="{{ url_for('home') }}" class="back-home">← All modes</a>
+    </nav>
+
+    <header class="mode-hero">
+        <span class="small-label">AI-powered explanations</span>
+        <h1>What would you like to understand? 🎓</h1>
+        <p>Paste a piece of your lesson, or even a single tricky question, and pick the style that works for you.</p>
+    </header>
+
+    <div class="mascot-widget">
+        {{ character(body_color="#22d3ee", body_bright="#67e8f9", badge_bg="#0e7490", letter="S", variant="sage") }}
+
+        <span class="mascot-name-badge">🎓 Sage</span>
+        <div id="mascotMessage" class="mascot-message">Ready to explain anything tricky!</div>
+    </div>
+
+    <div class="mode-container">
+
+        <div class="mode-card">
+
+            <label for="inputText">Text or question</label>
+            <textarea id="inputText" placeholder="Paste your lesson or a tricky question here...">{{ prefill }}</textarea>
+
+            <label>Explanation style</label>
+            <div class="option-pills" id="stylePills">
+                <button type="button" class="option-pill active" data-style="beginner">Explain like I'm new</button>
+                <button type="button" class="option-pill" data-style="summary">Quick summary</button>
+                <button type="button" class="option-pill" data-style="mindmap">Text mind map</button>
+            </div>
+
+            <button id="explainBtn" class="mode-button" onclick="explainText()">
+                <span>Explain it 🎓</span>
+            </button>
+
+        </div>
+
+        <div id="resultArea" style="margin-top: 20px;"></div>
+
+    </div>
+
+    <footer class="mode-footer">
+        <p>© 2026 Be Genius — Sage helps you understand, not just memorize.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='shared/mascot.js') }}"></script>
+    <script>
+        window.MASCOT_MESSAGES = {
+            idle: "Ready to explain anything tricky!",
+            thinking: "Thinking of the simplest way to explain this... 🤔",
+            happy: "Done! Here's my explanation, hope it helps 🎉",
+            sad: "Sorry, couldn't explain that this time. Try again 💪"
+        };
+
+        let selectedStyle = "beginner";
+
+        document.querySelectorAll(".option-pill").forEach(pill => {
+            pill.addEventListener("click", () => {
+                document.querySelectorAll(".option-pill").forEach(p => p.classList.remove("active"));
+                pill.classList.add("active");
+                selectedStyle = pill.dataset.style;
+            });
+        });
+
+        function escapeHTML(value) {
+            return String(value)
+                .replaceAll("&", "&amp;")
+                .replaceAll("<", "&lt;")
+                .replaceAll(">", "&gt;")
+                .replaceAll('"', "&quot;")
+                .replaceAll("'", "&#039;");
+        }
+
+        async function explainText() {
+            const textEl = document.getElementById("inputText");
+            const btn = document.getElementById("explainBtn");
+            const resultArea = document.getElementById("resultArea");
+
+            const text = textEl.value.trim();
+
+            if (!text) {
+                alert("Please enter some text or a question first.");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = "<span>Explaining...</span>";
+            setMascotMood("thinking");
+            resultArea.innerHTML = `<p class="mode-loading">Sage is preparing the right explanation... ⏳</p>`;
+
+            try {
+                const response = await fetch("{{ url_for('sage.explain') }}", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ text: text, style: selectedStyle })
+                });
+
+                const data = await response.json();
+
+                if (!data.success) {
+                    resultArea.innerHTML = `<div class="mode-error">${escapeHTML(data.error || "Something went wrong.")}</div>`;
+                    setMascotMood("sad");
+                    return;
+                }
+
+                resultArea.innerHTML = `<div class="mode-result">${escapeHTML(data.explanation)}</div>`;
+                setMascotMood("happy");
+
+            } catch (error) {
+                console.error(error);
+                resultArea.innerHTML = `<div class="mode-error">Couldn't reach the server.</div>`;
+                setMascotMood("sad");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = "<span>Explain it 🎓</span>";
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Review Flashcards — Memo | Be Genius</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='shared/mode-base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='shared/mascot.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='shared/character.css') }}">
+    {% from "_character.html" import character %}
+
+    <style>
+        body { --mood-accent: #fbbf24; }
+
+        .flashcard-scene {
+            perspective: 1200px;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .flashcard {
+            position: relative;
+            width: 100%;
+            min-height: 220px;
+            cursor: pointer;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 220px;
+            transition: transform 0.5s;
+            transform-style: preserve-3d;
+        }
+
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            background: #141a28;
+            border: 1px solid #29344a;
+            border-top: 3px solid var(--mood-accent);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            font-size: 18px;
+        }
+
+        .flashcard-face.back {
+            transform: rotateY(180deg);
+            color: #e7eaff;
+        }
+
+        .flashcard-hint {
+            text-align: center;
+            color: #6b7690;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .rating-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            max-width: 480px;
+            margin-inline: auto;
+        }
+
+        .rating-buttons button {
+            flex: 1;
+        }
+
+        .rating-forgot { background: #ff8292 !important; color: #29181d !important; }
+        .rating-hard { background: #c3bcff !important; color: #1b1533 !important; }
+        .rating-easy { background: #6ee7a1 !important; color: #0b2417 !important; }
+
+        .progress-line {
+            text-align: center;
+            color: #aeb8cf;
+            font-size: 14px;
+            margin-bottom: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="mode-navbar">
+        <div class="brand">
+            <img src="{{ url_for('static', filename='shared/logo.svg') }}" alt="Be Genius">
+            <span>Be Genius</span>
+            <span class="mode-name">/ Memo</span>
+        </div>
+        <a href="{{ url_for('memo.index_page') }}" class="back-home">← Back</a>
+    </nav>
+
+    <header class="mode-hero">
+        <span class="small-label">Review time</span>
+        <h1>Review your flashcards 🃏</h1>
+        <p>Tap the card to flip it and see the answer, then rate how well you remembered it.</p>
+    </header>
+
+    <div class="mascot-widget">
+        {{ character(body_color="#fbbf24", body_bright="#fde68a", badge_bg="#b45309", letter="M", variant="memo") }}
+        <span class="mascot-name-badge">🐿️ Memo</span>
+        <div id="mascotMessage" class="mascot-message">Let's start reviewing!</div>
+    </div>
+
+    <div class="mode-container">
+        {% if no_deck %}
+            <div class="mode-error">
+                You don't have any flashcards yet.
+                <a href="{{ url_for('memo.index_page') }}" style="color: var(--mood-accent); font-weight: bold;">
+                    Generate flashcards from a lesson first
+                </a>
+            </div>
+        {% else %}
+            <div id="reviewArea">
+                <p class="mode-loading">Loading your flashcards...</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <footer class="mode-footer">
+        <p>© 2026 Be Genius — Regular review makes the difference.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='shared/mascot.js') }}"></script>
+    <script>
+        window.MASCOT_MESSAGES = {
+            idle: "Let's start reviewing!",
+            thinking: "New card, focus up 🧐",
+            happy: "Nice! That's how it sticks 🎉",
+            sad: "No worries, this card will come back soon 💪"
+        };
+
+        let dueCards = [];
+        let currentIndex = 0;
+
+        async function loadDueCards() {
+            try {
+                const response = await fetch("{{ url_for('memo.get_due_cards') }}");
+                const data = await response.json();
+
+                if (!data.success) {
+                    document.getElementById("reviewArea").innerHTML =
+                        `<div class="mode-error">${data.error}</div>`;
+                    return;
+                }
+
+                dueCards = data.cards;
+
+                if (dueCards.length === 0) {
+                    document.getElementById("reviewArea").innerHTML = `
+                        <div class="mode-result" style="text-align:center;">
+                            🎉 No cards due today out of ${data.total_count} total.
+                            <br>Come back later for the next review.
+                        </div>
+                    `;
+                    setMascotMood("happy", "All caught up for today! See you tomorrow 🎉");
+                    return;
+                }
+
+                currentIndex = 0;
+                renderCard();
+
+            } catch (error) {
+                console.error(error);
+                document.getElementById("reviewArea").innerHTML =
+                    `<div class="mode-error">Couldn't load the flashcards.</div>`;
+            }
+        }
+
+        function renderCard() {
+            const card = dueCards[currentIndex];
+            setMascotMood("thinking");
+
+            document.getElementById("reviewArea").innerHTML = `
+                <div class="progress-line">Card ${currentIndex + 1} of ${dueCards.length}</div>
+
+                <div class="flashcard-scene">
+                    <div class="flashcard" id="flashcard" onclick="flipCard()">
+                        <div class="flashcard-inner" id="flashcardInner">
+                            <div class="flashcard-face front">${escapeHTML(card.term)}</div>
+                            <div class="flashcard-face back">${escapeHTML(card.definition)}</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="flashcard-hint">Tap the card to reveal the answer</p>
+
+                <div class="rating-buttons hidden" id="ratingButtons">
+                    <button class="mode-button rating-forgot" onclick="answerCard('forgot')">Forgot 😅</button>
+                    <button class="mode-button rating-hard" onclick="answerCard('hard')">It was hard 🤔</button>
+                    <button class="mode-button rating-easy" onclick="answerCard('easy')">Easy 😎</button>
+                </div>
+            `;
+        }
+
+        function flipCard() {
+            const card = document.getElementById("flashcard");
+            card.classList.toggle("flipped");
+
+            if (card.classList.contains("flipped")) {
+                document.getElementById("ratingButtons").classList.remove("hidden");
+            }
+        }
+
+        async function answerCard(result) {
+            const card = dueCards[currentIndex];
+
+            try {
+                await fetch("{{ url_for('memo.answer_card') }}", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ card_id: card.id, result: result })
+                });
+            } catch (error) {
+                console.error(error);
+            }
+
+            setMascotMood(result === "forgot" ? "sad" : "happy");
+
+            currentIndex++;
+
+            if (currentIndex >= dueCards.length) {
+                document.getElementById("reviewArea").innerHTML = `
+                    <div class="mode-result" style="text-align:center;">
+                        🎉 You've finished all of today's due cards. Nice work!
+                    </div>
+                `;
+                return;
+            }
+
+            setTimeout(renderCard, 400);
+        }
+
+        function escapeHTML(value) {
+            return String(value)
+                .replaceAll("&", "&amp;")
+                .replaceAll("<", "&lt;")
+                .replaceAll(">", "&gt;")
+                .replaceAll('"', "&quot;")
+                .replaceAll("'", "&#039;");
+        }
+
+        {% if not no_deck %}
+        document.addEventListener("DOMContentLoaded", loadDueCards);
+        {% endif %}
+    </script>
+
+</body>
+</html>

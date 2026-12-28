@@ -1,0 +1,1681 @@
+/* =========================================
+   GLOBAL
+========================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b0f18;
+    color: #f4f6ff;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+    width: 100%;
+    min-height: 75px;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(11, 15, 24, 0.92);
+    border-bottom: 1px solid #20283a;
+    position: relative;
+    z-index: 20;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.logo-icon {
+    font-size: 25px;
+}
+
+.logo-icon-img {
+    width: 28px;
+    height: 28px;
+}
+
+.logo-mode-name {
+    color: #8c83ff;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: #aeb8cf;
+    transition: 0.2s;
+}
+
+.nav-links a:hover {
+    color: #8c83ff;
+}
+
+.back-home {
+    color: #b8c1d8;
+    transition: 0.2s;
+}
+
+.back-home:hover {
+    color: #8c83ff;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+    min-height: 620px;
+    padding: 80px 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 80% 40%,
+            rgba(102, 87, 255, 0.17),
+            transparent 35%
+        );
+}
+
+.hero-text {
+    max-width: 620px;
+}
+
+.hero-badge,
+.small-label {
+    color: #938aff;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 5vw, 75px);
+    line-height: 1.15;
+    margin: 22px 0;
+}
+
+.hero h1 span {
+    display: block;
+    color: #8177ff;
+}
+
+.hero p {
+    color: #aab3c7;
+    max-width: 520px;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.hero-button {
+    display: inline-block;
+    background: #7065ff;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.hero-button:hover {
+    background: #584de4;
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   HERO GENNY AREA
+========================================= */
+
+.hero-genny-area {
+    width: 350px;
+    min-width: 300px;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex-direction: column;
+}
+
+.genny-glow {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    position: absolute;
+    background: #6358ff;
+    opacity: 0.16;
+    filter: blur(50px);
+}
+
+.genny-home-message {
+    margin-top: 35px;
+    padding: 12px 18px;
+    background: #1c2333;
+    border: 1px solid #343d58;
+    border-radius: 14px;
+    color: #dce1ff;
+    position: relative;
+    z-index: 2;
+}
+
+
+/* =========================================
+   LITTLE GENNY CHARACTER
+========================================= */
+
+.little-genny {
+    width: 150px;
+    height: 245px;
+    position: relative;
+    z-index: 2;
+    animation: genny-float 3s ease-in-out infinite;
+}
+
+.home-genny {
+    transform: scale(1.15);
+}
+
+
+/* Hair */
+
+.genny-hair {
+    position: absolute;
+    top: 3px;
+    left: 38px;
+    width: 75px;
+    height: 48px;
+    z-index: 5;
+}
+
+.genny-hair span {
+    position: absolute;
+    display: block;
+    width: 34px;
+    height: 48px;
+    background: #28233f;
+    border-radius: 70% 30% 30% 20%;
+    transform: rotate(25deg);
+}
+
+.genny-hair span:nth-child(1) {
+    left: 0;
+    top: 9px;
+    transform: rotate(-28deg);
+}
+
+.genny-hair span:nth-child(2) {
+    left: 20px;
+    top: 0;
+    transform: rotate(0deg);
+}
+
+.genny-hair span:nth-child(3) {
+    left: 42px;
+    top: 8px;
+    transform: rotate(28deg);
+}
+
+
+/* Head */
+
+.genny-head {
+    position: absolute;
+    top: 27px;
+    left: 31px;
+    width: 88px;
+    height: 92px;
+    background: #f4b58f;
+    border: 4px solid #2c2743;
+    border-radius: 47% 47% 44% 44%;
+    z-index: 4;
+}
+
+
+/* Ears */
+
+.genny-ear {
+    position: absolute;
+    top: 34px;
+    width: 15px;
+    height: 26px;
+    background: #e99e7c;
+    border: 3px solid #2c2743;
+    z-index: -1;
+}
+
+.left-ear {
+    left: -13px;
+    border-radius: 60% 20% 20% 60%;
+}
+
+.right-ear {
+    right: -13px;
+    border-radius: 20% 60% 60% 20%;
+}
+
+
+/* Eyes */
+
+.genny-eye {
+    position: absolute;
+    top: 38px;
+    width: 10px;
+    height: 13px;
+    background: #27233b;
+    border-radius: 50%;
+}
+
+.left-eye {
+    left: 22px;
+}
+
+.right-eye {
+    right: 22px;
+}
+
+
+/* Mouth */
+
+.genny-mouth {
+    position: absolute;
+    width: 25px;
+    height: 12px;
+    left: 28px;
+    bottom: 18px;
+    border-bottom: 3px solid #8e4055;
+    border-radius: 0 0 50% 50%;
+}
+
+
+/* Neck */
+
+.genny-neck {
+    position: absolute;
+    top: 113px;
+    left: 65px;
+    width: 22px;
+    height: 19px;
+    background: #e99e7c;
+    z-index: 2;
+}
+
+
+/* Body */
+
+.genny-body {
+    position: absolute;
+    top: 125px;
+    left: 36px;
+    width: 80px;
+    height: 75px;
+    background: #7165ff;
+    border: 4px solid #2c2743;
+    border-radius: 22px 22px 15px 15px;
+    z-index: 3;
+}
+
+.genny-logo {
+    position: absolute;
+    top: 20px;
+    left: 24px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    background: #554bd2;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+
+/* Arms */
+
+.genny-arm {
+    position: absolute;
+    top: 133px;
+    width: 22px;
+    height: 68px;
+    background: #f4b58f;
+    border: 4px solid #2c2743;
+    border-radius: 18px;
+    z-index: 1;
+}
+
+.left-arm {
+    left: 20px;
+    transform: rotate(15deg);
+}
+
+.right-arm {
+    right: 20px;
+    transform: rotate(-15deg);
+}
+
+
+/* Legs */
+
+.genny-leg {
+    position: absolute;
+    top: 190px;
+    width: 25px;
+    height: 39px;
+    background: #29334f;
+    border: 4px solid #2c2743;
+    border-radius: 0 0 12px 12px;
+    z-index: 2;
+}
+
+.left-leg {
+    left: 49px;
+}
+
+.right-leg {
+    right: 49px;
+}
+
+
+/* Shoes */
+
+.genny-shoe {
+    position: absolute;
+    top: 220px;
+    width: 42px;
+    height: 19px;
+    background: #e7e9ff;
+    border: 4px solid #2c2743;
+    border-radius: 20px 20px 10px 10px;
+    z-index: 3;
+}
+
+.left-shoe {
+    left: 31px;
+}
+
+.right-shoe {
+    right: 31px;
+}
+
+
+/* =========================================
+   GENNY ANIMATIONS
+========================================= */
+
+@keyframes genny-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes genny-jump {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    25% {
+        transform: translateY(-28px) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-45px) rotate(5deg);
+    }
+
+    75% {
+        transform: translateY(-20px) rotate(-3deg);
+    }
+
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+}
+
+@keyframes genny-sad {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    25% {
+        transform: translateY(4px) rotate(-8deg);
+    }
+
+    50% {
+        transform: translateY(8px) rotate(8deg);
+    }
+
+    75% {
+        transform: translateY(4px) rotate(-5deg);
+    }
+}
+
+@keyframes genny-shake {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+
+    75% {
+        transform: translateX(-4px);
+    }
+}
+
+.quiz-genny.idle {
+    animation: genny-float 3s ease-in-out infinite;
+}
+
+.quiz-genny.happy {
+    animation:
+        genny-jump 0.9s ease-in-out,
+        genny-float 3s ease-in-out 1s infinite;
+}
+
+.quiz-genny.sad {
+    animation:
+        genny-sad 0.8s ease-in-out,
+        genny-shake 0.8s ease-in-out;
+}
+
+
+/* =========================================
+   GENERATOR SECTION
+========================================= */
+
+.generator-section,
+.premium-section {
+    padding: 90px 7%;
+}
+
+.section-title {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 40px;
+}
+
+.section-title h2 {
+    font-size: 38px;
+    margin: 12px 0;
+}
+
+.section-title p {
+    color: #9da8c0;
+}
+
+.generator-card {
+    width: min(850px, 100%);
+    margin: auto;
+    background: #141a28;
+    border: 1px solid #2a3348;
+    border-radius: 22px;
+    padding: 30px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+}
+
+.generator-card label {
+    display: block;
+    margin-bottom: 10px;
+    color: #dbe1f5;
+    font-weight: bold;
+}
+
+.generator-card textarea {
+    width: 100%;
+    min-height: 260px;
+    resize: vertical;
+    padding: 18px;
+    background: #0d121e;
+    border: 1px solid #303a52;
+    border-radius: 14px;
+    color: white;
+    outline: none;
+    line-height: 1.8;
+}
+
+.generator-card textarea:focus {
+    border-color: #7165ff;
+}
+
+.generator-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.option-info {
+    color: #9da8c0;
+}
+
+.option-info strong {
+    color: #8c83ff;
+    margin-right: 5px;
+}
+
+.premium-code-area {
+    width: 270px;
+}
+
+.premium-code-area input {
+    width: 100%;
+    padding: 12px;
+    background: #0d121e;
+    border: 1px solid #303a52;
+    border-radius: 10px;
+    color: white;
+    outline: none;
+}
+
+.generate-button {
+    width: 100%;
+    margin-top: 28px;
+    border: none;
+    border-radius: 13px;
+    padding: 16px;
+    background: linear-gradient(135deg, #756aff, #5045d4);
+    color: white;
+    font-weight: bold;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: 0.2s;
+}
+
+.generate-button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(100, 88, 255, 0.25);
+}
+
+.generate-button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.generator-note {
+    text-align: center;
+    color: #69758e;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.loading-spinner {
+    animation: spinner 1s linear infinite;
+    display: inline-block;
+}
+
+@keyframes spinner {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================
+   PREMIUM
+========================================= */
+
+.premium-section {
+    background: #0e131f;
+}
+
+.plans-grid {
+    width: min(1200px, 100%);
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.plan-card {
+    position: relative;
+    padding: 28px 22px;
+    background: #151c2b;
+    border: 1px solid #2b354b;
+    border-radius: 20px;
+    transition: 0.25s;
+}
+
+.plan-card:hover {
+    transform: translateY(-7px);
+    border-color: #7165ff;
+}
+
+.featured-plan {
+    border-color: #7165ff;
+    box-shadow: 0 0 30px rgba(113, 101, 255, 0.12);
+}
+
+.popular-badge {
+    position: absolute;
+    top: -13px;
+    right: 20px;
+    background: #7165ff;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.plan-label {
+    color: #8c83ff;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.plan-card h3 {
+    font-size: 25px;
+    margin: 12px 0;
+}
+
+.plan-price {
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.plan-price small {
+    font-size: 12px;
+    color: #9da8c0;
+    font-weight: normal;
+}
+
+.plan-card p {
+    color: #8995ad;
+    font-size: 13px;
+    min-height: 45px;
+}
+
+.plan-card ul {
+    list-style: none;
+    margin: 22px 0;
+}
+
+.plan-card li {
+    color: #c4ccdd;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+.plan-card li::before {
+    content: "✓";
+    color: #6ee7a1;
+    margin-left: 8px;
+}
+
+.plan-button {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid #414c65;
+    border-radius: 10px;
+    color: white;
+    transition: 0.2s;
+}
+
+.plan-button:hover {
+    background: #252d44;
+}
+
+.primary-plan-button {
+    background: #7165ff;
+    border-color: #7165ff;
+}
+
+.primary-plan-button:hover {
+    background: #584de4;
+}
+
+.premium-activation-box {
+    width: min(700px, 100%);
+    margin: 55px auto 0;
+    padding: 30px;
+    text-align: center;
+    background: #151c2b;
+    border: 1px solid #2b354b;
+    border-radius: 18px;
+}
+
+.premium-activation-box h3 {
+    margin-bottom: 8px;
+}
+
+.premium-activation-box p {
+    color: #929db4;
+}
+
+.activation-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.activation-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    background: #0d121e;
+    border: 1px solid #303a52;
+    border-radius: 10px;
+    color: white;
+    outline: none;
+}
+
+.activation-row button {
+    border: none;
+    border-radius: 10px;
+    padding: 13px 20px;
+    background: #7165ff;
+    color: white;
+}
+
+.activation-success {
+    color: #61e69a !important;
+    margin-top: 15px;
+}
+
+.activation-error {
+    color: #ff7185 !important;
+    margin-top: 15px;
+}
+
+.activation-info {
+    color: #aeb8cf !important;
+    margin-top: 15px;
+}
+
+.premium-active {
+    color: #61e69a !important;
+}
+
+
+/* =========================================
+   QUIZ PAGE
+========================================= */
+
+.quiz-body {
+    min-height: 100vh;
+}
+
+.quiz-page {
+    width: min(950px, 92%);
+    margin: 55px auto 90px;
+}
+
+.quiz-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.quiz-top h1 {
+    font-size: 38px;
+    margin: 12px 0;
+}
+
+.quiz-top p {
+    color: #929db4;
+}
+
+.progress-box {
+    padding: 12px 18px;
+    background: #1a2131;
+    border: 1px solid #303a52;
+    border-radius: 12px;
+    color: #b9b2ff;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   QUIZ GENNY
+========================================= */
+
+.genny-quiz-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    margin-bottom: 20px;
+    min-height: 280px;
+}
+
+.quiz-genny {
+    transform: scale(0.85);
+}
+
+.genny-message {
+    max-width: 300px;
+    padding: 15px 20px;
+    border-radius: 15px;
+    background: #1b2334;
+    border: 1px solid #343e57;
+    color: #d9def5;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.happy-message {
+    color: #6ee7a1;
+    border-color: #347c59;
+}
+
+.sad-message {
+    color: #ff8292;
+    border-color: #82414e;
+}
+
+
+/* =========================================
+   QUESTION CARD
+========================================= */
+
+.quiz-container {
+    background: #141a28;
+    border: 1px solid #2a3348;
+    border-radius: 22px;
+    padding: 32px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+}
+
+.question-meta {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.question-meta span {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.difficulty-badge {
+    color: #b6afff;
+    background: #292548;
+}
+
+.type-badge {
+    color: #9bd8ff;
+    background: #183449;
+}
+
+.question-title {
+    font-size: 23px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.choices {
+    display: grid;
+    gap: 13px;
+}
+
+.choice-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    text-align: left;
+    background: #1d2637;
+    color: #e7eaff;
+    border: 1px solid #344058;
+    border-radius: 13px;
+    transition: 0.2s;
+}
+
+.choice-btn:hover:not(:disabled) {
+    background: #29344a;
+    border-color: #756aff;
+    transform: translateX(4px);
+}
+
+.choice-btn:disabled {
+    cursor: not-allowed;
+}
+
+.choice-letter {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #303b54;
+    border-radius: 9px;
+    color: #c3bcff;
+    font-weight: bold;
+}
+
+.choice-text {
+    line-height: 1.6;
+}
+
+.choice-btn.correct {
+    background: #164d38;
+    border-color: #42c987;
+}
+
+.choice-btn.correct .choice-letter {
+    background: #247b55;
+    color: white;
+}
+
+.choice-btn.wrong {
+    background: #5a2937;
+    border-color: #ff667e;
+}
+
+.choice-btn.wrong .choice-letter {
+    background: #8b3d4f;
+    color: white;
+}
+
+
+/* =========================================
+   FEEDBACK
+========================================= */
+
+.feedback {
+    margin-top: 25px;
+    line-height: 1.8;
+}
+
+.feedback strong {
+    font-size: 17px;
+}
+
+.feedback p {
+    color: #b4bed2;
+    margin-top: 8px;
+}
+
+.correct-message {
+    color: #61e69a;
+}
+
+.wrong-message {
+    color: #ff7185;
+}
+
+
+/* =========================================
+   NEXT BUTTON
+========================================= */
+
+.next-btn {
+    margin-top: 28px;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 11px;
+    background: #7165ff;
+    color: white;
+    transition: 0.2s;
+}
+
+.next-btn:hover {
+    background: #584de4;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   RESULT
+========================================= */
+
+.result-box {
+    padding: 50px 30px;
+    text-align: center;
+    background: #141a28;
+    border: 1px solid #2a3348;
+    border-radius: 22px;
+}
+
+.result-genny {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.result-box h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.result-box p {
+    color: #aeb8cf;
+    font-size: 18px;
+}
+
+.result-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.result-button,
+.result-secondary-button {
+    display: inline-block;
+    padding: 13px 22px;
+    border-radius: 11px;
+    border: none;
+    color: white;
+    background: #7165ff;
+}
+
+.result-secondary-button {
+    background: #273148;
+}
+
+.result-button:hover {
+    background: #584de4;
+}
+
+.result-secondary-button:hover {
+    background: #34415d;
+}
+
+.quiz-error {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.error-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.quiz-error p {
+    color: #aeb8cf;
+    margin-bottom: 25px;
+}
+
+.loading-text {
+    text-align: center;
+    color: #aeb8cf;
+    padding: 40px;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    padding: 30px 7%;
+    text-align: center;
+    border-top: 1px solid #20283a;
+    color: #68758f;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   HIDDEN
+========================================= */
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+    .plans-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        padding: 16px 5%;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 55px;
+    }
+
+    .hero-text {
+        max-width: 100%;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-genny-area {
+        transform: scale(0.85);
+        margin-top: -20px;
+    }
+
+    .generator-section,
+    .premium-section {
+        padding: 60px 5%;
+    }
+
+    .generator-card {
+        padding: 20px;
+    }
+
+    .generator-options {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .premium-code-area {
+        width: 100%;
+    }
+
+    .plans-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .quiz-top {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .quiz-top h1 {
+        font-size: 30px;
+    }
+
+    .progress-box {
+        width: fit-content;
+    }
+
+    .genny-quiz-section {
+        flex-direction: column;
+        gap: 5px;
+        min-height: 350px;
+    }
+
+    .quiz-container {
+        padding: 20px;
+    }
+
+    .question-title {
+        font-size: 19px;
+    }
+
+    .activation-row {
+        flex-direction: column;
+    }
+
+    .result-actions {
+        flex-direction: column;
+    }
+
+    .result-button,
+    .result-secondary-button {
+        width: 100%;
+    }
+}
+/* =========================================
+   LITTLE GENNY - ADVANCED EMOTIONS
+========================================= */
+
+/* الحركة العادية */
+.quiz-genny.idle {
+    animation: genny-idle 3s ease-in-out infinite;
+}
+
+/* الفرح والقفز */
+.quiz-genny.happy {
+    animation:
+        genny-happy-jump 1s ease-in-out,
+        genny-happy-float 2s ease-in-out 1s infinite;
+}
+
+/* الحزن */
+.quiz-genny.sad {
+    animation: genny-sad-motion 1.2s ease-in-out;
+}
+
+/* التفكير أثناء التحميل */
+.quiz-genny.thinking {
+    animation: genny-thinking 1s ease-in-out infinite;
+}
+
+/* حركة الخوف أو الخطأ */
+.quiz-genny.shocked {
+    animation: genny-shocked 0.6s ease-in-out;
+}
+
+
+/* =========================================
+   IDLE
+========================================= */
+
+@keyframes genny-idle {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    25% {
+        transform: translateY(-5px) rotate(-2deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(0deg);
+    }
+
+    75% {
+        transform: translateY(-5px) rotate(2deg);
+    }
+}
+
+
+/* =========================================
+   HAPPY
+========================================= */
+
+@keyframes genny-happy-jump {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    20% {
+        transform: translateY(-20px) rotate(-6deg);
+    }
+
+    40% {
+        transform: translateY(-55px) rotate(6deg);
+    }
+
+    60% {
+        transform: translateY(-35px) rotate(-5deg);
+    }
+
+    80% {
+        transform: translateY(-12px) rotate(4deg);
+    }
+
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+}
+
+@keyframes genny-happy-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+
+/* =========================================
+   SAD
+========================================= */
+
+@keyframes genny-sad-motion {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    20% {
+        transform: translateY(8px) rotate(-8deg);
+    }
+
+    40% {
+        transform: translateY(12px) rotate(8deg);
+    }
+
+    60% {
+        transform: translateY(8px) rotate(-6deg);
+    }
+
+    80% {
+        transform: translateY(5px) rotate(4deg);
+    }
+
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+}
+
+
+/* =========================================
+   THINKING
+========================================= */
+
+@keyframes genny-thinking {
+    0%,
+    100% {
+        transform: rotate(0deg) translateY(0);
+    }
+
+    25% {
+        transform: rotate(-5deg) translateY(-4px);
+    }
+
+    75% {
+        transform: rotate(5deg) translateY(-4px);
+    }
+}
+
+
+/* =========================================
+   SHOCKED
+========================================= */
+
+@keyframes genny-shocked {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-10px) rotate(-5deg);
+    }
+
+    40% {
+        transform: translateX(10px) rotate(5deg);
+    }
+
+    60% {
+        transform: translateX(-8px) rotate(-4deg);
+    }
+
+    80% {
+        transform: translateX(6px) rotate(3deg);
+    }
+}
+
+
+/* =========================================
+   EYES EMOTIONS
+========================================= */
+
+/* الفرح: العينان تصبحان مثل ^ ^ */
+.quiz-genny.happy .genny-eye {
+    height: 7px;
+    width: 15px;
+    background: transparent;
+    border-top: 4px solid #27233b;
+    border-radius: 50%;
+    top: 42px;
+}
+
+.quiz-genny.happy .left-eye {
+    transform: rotate(20deg);
+}
+
+.quiz-genny.happy .right-eye {
+    transform: rotate(-20deg);
+}
+
+
+/* الحزن: العينان تنزلان قليلًا */
+.quiz-genny.sad .genny-eye {
+    top: 45px;
+    height: 11px;
+}
+
+.quiz-genny.sad .left-eye {
+    transform: rotate(-10deg);
+}
+
+.quiz-genny.sad .right-eye {
+    transform: rotate(10deg);
+}
+
+
+/* التفكير: عين واحدة تتحرك */
+.quiz-genny.thinking .left-eye {
+    transform: translateX(3px);
+}
+
+.quiz-genny.thinking .right-eye {
+    transform: translateX(-3px);
+}
+
+
+/* =========================================
+   MOUTH EMOTIONS
+========================================= */
+
+/* ابتسامة كبيرة عند الفرح */
+.quiz-genny.happy .genny-mouth {
+    width: 32px;
+    height: 18px;
+    left: 24px;
+    bottom: 14px;
+    border-bottom: 4px solid #8e4055;
+    border-radius: 0 0 60% 60%;
+}
+
+/* فم حزين */
+.quiz-genny.sad .genny-mouth {
+    width: 25px;
+    height: 13px;
+    bottom: 14px;
+    border-bottom: none;
+    border-top: 3px solid #8e4055;
+    border-radius: 50% 50% 0 0;
+}
+
+/* فم متفاجئ */
+.quiz-genny.shocked .genny-mouth {
+    width: 17px;
+    height: 20px;
+    left: 32px;
+    bottom: 12px;
+    background: #8e4055;
+    border: none;
+    border-radius: 50%;
+}
+
+
+/* =========================================
+   ARMS EMOTIONS
+========================================= */
+
+/* الذراعان مرفوعتان عند الفرح */
+.quiz-genny.happy .left-arm {
+    transform: rotate(-55deg) translateY(-10px);
+    transform-origin: top center;
+}
+
+.quiz-genny.happy .right-arm {
+    transform: rotate(55deg) translateY(-10px);
+    transform-origin: top center;
+}
+
+/* الذراعان للأسفل عند الحزن */
+.quiz-genny.sad .left-arm {
+    transform: rotate(35deg) translateY(8px);
+}
+
+.quiz-genny.sad .right-arm {
+    transform: rotate(-35deg) translateY(8px);
+}
+
+
+/* =========================================
+   BODY EMOTIONS
+========================================= */
+
+.quiz-genny.happy .genny-body {
+    background: #7e73ff;
+    box-shadow: 0 0 25px rgba(113, 101, 255, 0.4);
+}
+
+.quiz-genny.sad .genny-body {
+    background: #555d9a;
+}
+
+.quiz-genny.thinking .genny-body {
+    background: #6570c7;
+}
+
+
+/* =========================================
+   MESSAGE ANIMATIONS
+========================================= */
+
+.genny-message {
+    animation: message-appear 0.4s ease;
+}
+
+.happy-message {
+    animation:
+        message-appear 0.4s ease,
+        message-pulse 1.2s ease-in-out infinite;
+}
+
+.sad-message {
+    animation: message-appear 0.4s ease;
+}
+
+@keyframes message-appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes message-pulse {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.04);
+    }
+}
+
+
+/* =========================================
+   SMALL SPARKLES WHEN HAPPY
+========================================= */
+
+.genny-quiz-section {
+    position: relative;
+}
+
+.genny-quiz-section::before,
+.genny-quiz-section::after {
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    font-size: 25px;
+    transition: 0.2s;
+}
+
+.genny-quiz-section::before {
+    content: "✨";
+    left: 28%;
+    top: 30%;
+}
+
+.genny-quiz-section::after {
+    content: "⭐";
+    right: 28%;
+    top: 40%;
+}
+
+.genny-quiz-section:has(.quiz-genny.happy)::before,
+.genny-quiz-section:has(.quiz-genny.happy)::after {
+    opacity: 1;
+    animation: sparkle-float 1s ease-in-out infinite;
+}
+
+@keyframes sparkle-float {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(15deg);
+    }
+}
